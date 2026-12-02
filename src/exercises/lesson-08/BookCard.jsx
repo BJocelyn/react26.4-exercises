@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   useRenderCounter,
   RenderCounter,
@@ -14,17 +15,30 @@ function BookCard({ book, isFavorite, onToggleFavorite }) {
         count={count}
         className={styles.renderCounter}
       />
+
       <h3 className={styles.cardTitle}>{book.title}</h3>
+
       <p className={styles.cardAuthor}>
-        by {book.author} ({book.publishYear})
+        {book.author} ({book.publishYear})
       </p>
-      <p className={styles.cardGenres}>Genres: {book.genres.join(', ')}</p>
-      <p className={styles.cardDetails}>
-        Rating: ⭐ {book.rating} | Pages: {book.pages} | Price: ${book.price}
-      </p>
+
+      <div className={styles.cardGenres}>
+        {book.genres.map((genre) => (
+          <span key={genre}>{genre} </span>
+        ))}
+      </div>
+
+      <div className={styles.cardDetails}>
+        <p>Rating: {book.rating}</p>
+        <p>Pages: {book.pages}</p>
+        <p>Price: ${book.price}</p>
+      </div>
+
       <button
+        className={`${styles.favoriteButton} ${
+          isFavorite ? styles.remove : styles.add
+        }`}
         onClick={() => onToggleFavorite(book.id)}
-        className={`${styles.favoriteButton} ${isFavorite ? styles.remove : styles.add}`}
       >
         {isFavorite ? '💔 Remove from Favorites' : '❤️ Add to Favorites'}
       </button>
@@ -32,4 +46,4 @@ function BookCard({ book, isFavorite, onToggleFavorite }) {
   );
 }
 
-export default BookCard;
+export default memo(BookCard);
