@@ -671,3 +671,39 @@
     padding: 20px;
   }
 }
+
+/* Lesson 09 - Question and Option Editing */
+
+.option-edit-btn:disabled,
+.option-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.option-edit-btn:disabled:hover,
+.option-delete-btn:disabled:hover {
+  background: #6c757d;
+}
+
+.question-content input {
+  margin-bottom: 10px;
+}
+
+.option-item .option-input {
+  min-width: 0;
+}
+
+.option-item button {
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.option-item .option-edit-btn,
+.option-item .option-delete-btn {
+  padding: 6px 10px;
+}
+
+.add-option-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

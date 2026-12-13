@@ -22,7 +22,6 @@ export const QUESTION_TYPE_LABELS = {
 export const DEFAULT_MULTIPLE_CHOICE_OPTIONS = ['Option A'];
 
 // Factory function to create new questions
-//https://javascript.plainenglish.io/chapter-51-mastering-factory-functions-in-javascript-the-ultimate-guide-379bc2006895
 const createNewQuestion = (payload, questionsLength) => ({
   id: generateId(),
   type: payload.type || QUESTION_TYPES.TEXT,
@@ -88,21 +87,91 @@ export function surveyReducer(state, action) {
         ui: {
           ...state.ui,
           isPreviewMode: !state.ui.isPreviewMode,
-          editingQuestionId: null, // Clear editing when switching modes
+          editingQuestionId: null,
         },
       };
-    // ===== END MVP ACTIONS =========
+
     // ===== STUDENT IMPLEMENTATION TASKS =====
 
+    // ACTION 1: Update question text
     case 'UPDATE_QUESTION_TEXT':
-      // TODO: Implement this action
-      console.log('TODO: Implement UPDATE_QUESTION_TEXT action');
-      return state;
+      return {
+        ...state,
+        questions: state.questions.map((question) =>
+          question.id === action.payload.id
+            ? { ...question, question: action.payload.newText }
+            : question
+        ),
+      };
 
+    // ACTION 2: Delete question
     case 'DELETE_QUESTION':
-      // TODO: Implement this action
-      console.log('TODO: Implement DELETE_QUESTION action');
-      return state;
+      return {
+        ...state,
+        questions: state.questions.filter(
+          (question) => question.id !== action.payload.id
+        ),
+        ui: {
+          ...state.ui,
+          editingQuestionId:
+            state.ui.editingQuestionId === action.payload.id
+              ? null
+              : state.ui.editingQuestionId,
+        },
+      };
+
+    // ACTION 3: Add option to an existing multiple-choice question
+    case 'ADD_OPTION_TO_QUESTION':
+      return {
+        ...state,
+        questions: state.questions.map((question) =>
+          question.id === action.payload.questionId &&
+          question.type === QUESTION_TYPES.MULTIPLE_CHOICE &&
+          action.payload.optionText.trim()
+            ? {
+                ...question,
+                options: [...question.options, action.payload.optionText],
+              }
+            : question
+        ),
+      };
+
+    // ACTION 4: Update existing option text
+    case 'UPDATE_OPTION_TEXT':
+      return {
+        ...state,
+        questions: state.questions.map((question) =>
+          question.id === action.payload.questionId &&
+          question.type === QUESTION_TYPES.MULTIPLE_CHOICE
+            ? {
+                ...question,
+                options: question.options.map((option, index) =>
+                  index === action.payload.optionIndex
+                    ? action.payload.newText
+                    : option
+                ),
+              }
+            : question
+        ),
+      };
+
+    // ACTION 5: Delete an option (minimum 2 options)
+    case 'DELETE_OPTION_FROM_QUESTION':
+      return {
+        ...state,
+        questions: state.questions.map((question) =>
+          question.id === action.payload.questionId &&
+          question.type === QUESTION_TYPES.MULTIPLE_CHOICE &&
+          question.options.length > 2
+            ? {
+                ...question,
+                options: question.options.filter(
+                  (_, index) => index !== action.payload.optionIndex
+                ),
+              }
+            : question
+        ),
+      };
 
     default:
       return state;
