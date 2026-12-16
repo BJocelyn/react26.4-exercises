@@ -1,9 +1,10 @@
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 
 export default function Home({ products }) {
   return (
     <section>
       <h2>Home</h2>
+
       <p>
         Click a product to navigate to <code>/products/id</code>.
       </p>
@@ -41,6 +42,10 @@ export default function Home({ products }) {
             <p style={{ margin: 0 }}>
               <strong>${p.price.toFixed(2)}</strong>
             </p>
+
+            <div style={{ marginTop: 10 }}>
+              <Link to={`products/${p.id}`}>View Product Details</Link>
+            </div>
           </article>
         ))}
       </div>
